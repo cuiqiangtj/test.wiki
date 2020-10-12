@@ -16,5 +16,7 @@ setenforce 0
 systemctl stop firewalld
 ````
  上传文件到/var/www/html目录后解压发布
+4.依赖包
+postgresql.x86_64 0:9.2.24-4.el7_8                 postgresql-libs.x86_64 0:9.2.24-4.el7_8                 postgresql-server.x86_64 0:9.2.24-4.el7_8
 
 # 二.配置ambari
