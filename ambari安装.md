@@ -9,7 +9,7 @@ setenforce 0
 修改后重启电脑
 ## (二).免密ssh(不用root)
 配置免密并非是必须的，若是配置免密则可以自动安装agent节点，未配置的情况也可以手动安装agent后再连接
-1.创建用户配置sudo权限
+### 1.创建用户配置sudo权限
 ````shell
 #创建用户
 [root@ntimes4th ~]# useradd datan
@@ -42,7 +42,7 @@ youuser            ALL=(ALL)                NOPASSWD: ALL
 #撤销sudoers文件写权限:
 chmod u-w /etc/sudoers
 ````
-2.配置ssh免密登录
+### 2.配置ssh免密登录
 ````shell
 #生成公钥
 [datan@ntimes4th /]$ ssh-keygen 
@@ -69,7 +69,7 @@ The key's randomart image is:
 +----[SHA256]-----+
 [datan@ntimes4th /]$ 
 ````
-拷贝公钥
+### 3.拷贝公钥
 ````shell
 [datan@ntimes4th ~]$ ssh-copy-id -i .ssh/id_rsa.pub  datan@192.168.100.99
 /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: ".ssh/id_rsa.pub"
