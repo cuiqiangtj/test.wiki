@@ -1,5 +1,6 @@
 # 一.安装准备工作
-## (一).必须禁用SELinux才能使Ambari设置正常运行
+## (一).系统配置
+### 1.必须禁用SELinux才能使Ambari设置正常运行
 必须禁用SELinux才能使Ambari设置正常运行
 ````
 setenforce 0
@@ -7,6 +8,16 @@ setenforce 0
 永久禁用方法:
 设置 /etc/selinux/下 SELINUX=disabled 
 修改后重启电脑
+### 2.UMASK配置
+修改当前用户（不是特指root）的默认文件权限  
+Ambari，HDP和HDF支持umask值022（0022在功能上等效），027（0027在功能上等效）。  
+这些值必须在所有主机上设置。  
+永久设置方法  
+编辑文件  /etc/profile
+添加
+````
+umask 0022
+````
 ## (二).免密ssh(不用root)
 配置免密并非是必须的，若是配置免密则可以自动安装agent节点，未配置的情况也可以手动安装agent后再连接
 ### 1.创建用户配置sudo权限
@@ -95,7 +106,150 @@ Last login: Tue Oct 13 09:51:02 2020
 [root@ntimes4th ~]# systemctl stop firewalld
 ````
  上传文件到/var/www/html目录后解压发布
+## (四).ntp服务
+````
+[root@ntimes4th ~]# yum install -y ntp
+[root@ntimes4th ~]# chkconfig ntpd on
+
+````
+## (五).数据库准备
 ## (四).其他需准备的依赖包
 postgresql.x86_64 0:9.2.24-4.el7_8                 postgresql-libs.x86_64 0:9.2.24-4.el7_8                 postgresql-server.x86_64 0:9.2.24-4.el7_8
 
-# 二.配置ambari
+# 二.设置本地yum资源存储库
+##(一).互联网环境
+##(二).无网环境
+
+# 三.安装ambari
+##(一).安装ambari
+````
+[datan@ntimes4th ~]$yum install ambari-server
+````
+##(二).设置Ambari服务器
+### 1.创建ambari数据库
+创建数据库脚本在目录/var/lib/ambari-server/resources  
+下载脚本文件Ambari-DDL-MySQL-CREATE.sql在mysql中执行即可
+### 2.提前准备资源文件
+需提前上传文件mysql-connector-java.jar到/usr/share/java目录，这样才可以找到jdbc  
+若机器未安装jdk，可提前上传jdk到/var/lib/ambari-server/resources目录，setup时选择1  
+LZO需联网下载，可提前上传jce_policy-8.zip到/var/lib/ambari-server/resources目录，否则安装时选择y  
+### 3.执行设置命令
+大部分提示选择y即可，具体后面有解释
+````
+[datan@ntimes4th ~]$ sudo ambari-server setup
+Using python  /usr/bin/python
+Setup ambari-server
+Checking SELinux...
+SELinux status is 'disabled'
+Customize user account for ambari-server daemon [y/n] (n)? y
+Enter user account for ambari-server daemon (root):datan
+Adjusting ambari-server permissions and ownership...
+Checking firewall status...
+Checking JDK...
+[1] Oracle JDK 1.8 + Java Cryptography Extension (JCE) Policy Files 8
+[2] Custom JDK
+==============================================================================
+Enter choice (1): 2
+WARNING: JDK must be installed on all hosts and JAVA_HOME must be valid on all hosts.
+WARNING: JCE Policy files are required for configuring Kerberos security. If you plan to use Kerberos,please make sure JCE Unlimited Strength Jurisdiction Policy Files are valid on all hosts.
+Path to JAVA_HOME: /usr/local/jdk1.8.0_221
+Validating JDK on Ambari Server...done.
+Check JDK version for Ambari Server...
+JDK version found: 8
+Minimum JDK version is 8 for Ambari. Skipping to setup different JDK for Ambari Server.
+Checking GPL software agreement...
+GPL License for LZO: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
+Enable Ambari Server to download and install GPL Licensed LZO packages [y/n] (n)? y
+Completing setup...
+Configuring database...
+Enter advanced database configuration [y/n] (n)? y
+Configuring database...
+==============================================================================
+Choose one of the following options:
+[1] - PostgreSQL (Embedded)
+[2] - Oracle
+[3] - MySQL / MariaDB
+[4] - PostgreSQL
+[5] - Microsoft SQL Server (Tech Preview)
+[6] - SQL Anywhere
+[7] - BDB
+==============================================================================
+Enter choice (1): 3
+Hostname (localhost): 192.168.100.20
+Port (3306): 
+Database name (ambari): ambari_98
+Username (ambari): root
+Enter Database Password (bigdata): 
+Re-enter password: 
+Configuring ambari database...
+Enter full path to custom jdbc driver: /var/lib/ambari-server/resources/mysql-connector-java.jar
+Copying /var/lib/ambari-server/resources/mysql-connector-java.jar to /usr/share/java
+Configuring remote database connection properties...
+WARNING: Before starting Ambari Server, you must run the following DDL against the database to create the schema: /var/lib/ambari-server/resources/Ambari-DDL-MySQL-CREATE.sql
+Proceed with configuring remote database connection properties [y/n] (y)? y
+Extracting system views...
+ambari-admin-2.7.0.0.897.jar
+....
+Ambari repo file contains latest json url http://public-repo-1.hortonworks.com/HDP/hdp_urlinfo.json, updating stacks repoinfos with it...
+Adjusting ambari-server permissions and ownership...
+Ambari Server 'setup' completed successfully.
+
+````
+### 3.执行设置时可能出现的提示
+* 若未禁用SELinux，则可能收到警告，选择y接受即可
+* 提示是否自定义ambari-server守护程序的用户帐户，选择y则输入帐户，选择n则会使用root
+* 若未禁用防火墙iptables，则可能收到警告，选择y继续即可
+* 选择要使用的jdk版本，根据提示一般输入2选择手动安装的JDK
+* 是否启用LZO，选择y不使用
+* 是否设置数据库，mysql选择3，选择对应mysql库，根据提示设置mysql参数
+
+
+##(三).启动/停止ambari-server服务
+启动
+````
+[datan@ntimes4th ~]$ sudo ambari-server start
+Using python  /usr/bin/python
+Starting ambari-server
+Ambari Server running with administrator privileges.
+Organizing resource files at /var/lib/ambari-server/resources...
+Ambari database consistency check started...
+Server PID at: /var/run/ambari-server/ambari-server.pid
+Server out at: /var/log/ambari-server/ambari-server.out
+Server log at: /var/log/ambari-server/ambari-server.log
+Waiting for server start.......................................
+Server started listening on 8080
+
+DB configs consistency check: no errors and warnings were found.
+Ambari Server 'start' completed successfully.
+
+````
+停止  
+````
+[datan@ntimes4th ~]$ sudo ambari-server stop
+Using python  /usr/bin/python
+Stopping ambari-server
+Waiting for server stop...
+Ambari Server stopped
+
+````
+
+查看状态  
+````
+[datan@ntimes4th ~]$ sudo ambari-server status
+Using python  /usr/bin/python
+Ambari-server status
+Ambari Server running
+Found Ambari Server PID: 4463 at: /var/run/ambari-server/ambari-server.pid
+[datan@ntimes4th ~]$ 
+
+````
+##(四).页面配置
+# 四.其他
+##(一).端口使用情况
+
+|服务名|服务|默认端口|协议|描述|
+|----|----|----|----|----|
+|Ambari Server|Ambari Server host	|8080  |	http|	页面及rest接口|
+|Ambari Server|Ambari Server host	|8440  |	https|	Ambari代理到Ambari服务器的握手端口|
+|Ambari Server|Ambari Server host	|8441  |	https|	Ambari代理到Ambari服务器的注册和心跳端口 Server|
+|Ambari Agent |所有在运行的Ambari Agents	|8670  |	tcp|	用于警报以检查Ambari代理运行状况的ping端口|
