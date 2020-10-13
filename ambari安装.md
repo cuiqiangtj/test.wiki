@@ -205,9 +205,10 @@ Ambari Server 'setup' completed successfully.
 
 
 ##(三).启动/停止ambari-server服务
+若用非root用户注意文件权限，如log目录权限/var/log/ambari-server/
 启动
 ````
-[datan@ntimes4th ~]$ sudo ambari-server start
+[datan@ntimes4th ~]$ ambari-server start
 Using python  /usr/bin/python
 Starting ambari-server
 Ambari Server running with administrator privileges.
@@ -225,7 +226,7 @@ Ambari Server 'start' completed successfully.
 ````
 停止  
 ````
-[datan@ntimes4th ~]$ sudo ambari-server stop
+[datan@ntimes4th ~]$ ambari-server stop
 Using python  /usr/bin/python
 Stopping ambari-server
 Waiting for server stop...
@@ -235,7 +236,7 @@ Ambari Server stopped
 
 查看状态  
 ````
-[datan@ntimes4th ~]$ sudo ambari-server status
+[datan@ntimes4th ~]$ ambari-server status
 Using python  /usr/bin/python
 Ambari-server status
 Ambari Server running
@@ -244,6 +245,7 @@ Found Ambari Server PID: 4463 at: /var/run/ambari-server/ambari-server.pid
 
 ````
 ##(四).页面配置
+默认登录用户密码admin/admin
 # 四.其他
 ##(一).端口使用情况
 
