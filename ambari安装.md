@@ -263,8 +263,10 @@ HDP-UTILS-1.1.0.22:http://192.168.100.98/ambari/HDP-UTILS/centos7/1.1.0.22/
 ````
 [root@ntimes4th conf]# hostname -f
 ntimes4th.work98.local
-
 ````
+若是已经手动安装好agent则选择“Perform manual registration on hosts and do not use SSH”  
+若是需要已经配置好免密可自动安装agent选择“Provide your SSH Private Key to automatically register hosts”
+
 # 四.其他
 ##(一).端口使用情况
 
