@@ -266,6 +266,18 @@ ntimes4th.work98.local
 ````
 若是已经手动安装好agent则选择“Perform manual registration on hosts and do not use SSH”  
 若是需要已经配置好免密可自动安装agent选择“Provide your SSH Private Key to automatically register hosts”
+### 4.选择服务
+选择SmartSense，Ambari Metrics，ZooKeeper，这些为默认必选，其他初次配置可不选择
+### 5.分配资源
+默认即可
+### 6.分配从站和客户端
+默认即可
+### 7.配置服务
+需必填的用户密码可填写默认admin
+### 8.复审
+检查无问题确认开始安装
+### 9.安装过程
+### 10.安装成功
 
 # 四.其他
 ##(一).端口使用情况
