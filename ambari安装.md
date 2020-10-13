@@ -244,8 +244,27 @@ Found Ambari Server PID: 4463 at: /var/run/ambari-server/ambari-server.pid
 [datan@ntimes4th ~]$ 
 
 ````
-##(四).页面配置
+##(四).集群安装向导
+默认登录地址：http://机器ip:8080  
 默认登录用户密码admin/admin
+### 1.为集群命名(不建议过长)
+### 2.选择版本
+此处我们选择HDP-3.0.0.0  
+复选框选择Use LocalRepository  
+移除redhat7以外的配置，修改redhat7  
+修改成对应地址，如  
+HDP-3.0:http://192.168.100.98/ambari/HDP/centos7/3.0.0.0-1634/
+HDP-3.0-GPL:http://192.168.100.98/ambari/HDP/centos7/3.0.0.0-1634/
+HDP-UTILS-1.1.0.22:http://192.168.100.98/ambari/HDP-UTILS/centos7/1.1.0.22/
+### 3.选择目标主机
+多个用逗号分隔，可以使用host[01-10].domain的格式
+此处填写的机器名称为FQDN
+使用命令hostname -f查看当前机器名称
+````
+[root@ntimes4th conf]# hostname -f
+ntimes4th.work98.local
+
+````
 # 四.其他
 ##(一).端口使用情况
 
