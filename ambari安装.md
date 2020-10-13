@@ -288,3 +288,32 @@ ntimes4th.work98.local
 |Ambari Server|Ambari Server host	|8440  |	https|	Ambari代理到Ambari服务器的握手端口|
 |Ambari Server|Ambari Server host	|8441  |	https|	Ambari代理到Ambari服务器的注册和心跳端口 Server|
 |Ambari Agent |所有在运行的Ambari Agents	|8670  |	tcp|	用于警报以检查Ambari代理运行状况的ping端口|
+##(二).常见报错
+###1.ssl报错
+报错信息类似于
+````
+root@master-045 ~]# tail -f /var/log/ambari-agent/ambari-agent.log
+INFO 2020-03-03 14:43:56,364 NetUtil.py:70 - Connecting to https://master-045:8440/ca
+ERROR 2020-03-03 14:43:56,368 NetUtil.py:96 - EOF occurred in violation of protocol (_ssl.c:618)
+ERROR 2020-03-03 14:43:56,369 NetUtil.py:97 - SSLError: Failed to connect. Please check openssl library versions. 
+Refer to: https://bugzilla.redhat.com/show_bug.cgi?id=1022468 for more details.
+WARNING 2020-03-03 14:43:56,369 NetUtil.py:124 - Server at https://master-045:8440 is not reachable, sleeping for 10 seconds...
+INFO 2020-03-03 14:44:06,369 NetUtil.py:70 - Connecting to https://master-045:8440/ca
+ERROR 2020-03-03 14:44:06,373 NetUtil.py:96 - EOF occurred in violation of protocol (_ssl.c:618)
+ERROR 2020-03-03 14:44:06,374 NetUtil.py:97 - SSLError: Failed to connect. Please check openssl library versions. 
+Refer to: https://bugzilla.redhat.com/show_bug.cgi?id=1022468 for more details.
+WARNING 2020-03-03 14:44:06,374 NetUtil.py:124 - Server at https://master-045:8440 is not reachable, sleeping for 10 seconds...
+ 
+````
+修改ambari-agent.ini 配置文件  
+在 [security] 下面增加一行代码  [force_https_protocol=PROTOCOL_TLSv1_2 ] ,重启 agent
+````
+vi /etc/ambari-agent/conf/ambari-agent.ini
+ 
+ 
+[security] 
+force_https_protocol=PROTOCOL_TLSv1_2
+ 
+ 
+ambari-agent restart
+````
