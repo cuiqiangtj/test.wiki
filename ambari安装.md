@@ -6,7 +6,7 @@
 setenforce 0
 ````
 永久禁用方法:
-设置 /etc/selinux/下 SELINUX=disabled 
+设置 /etc/selinux/下 SELINUX=disabled  
 修改后重启电脑
 ### 2.UMASK配置
 修改当前用户（不是特指root）的默认文件权限  
@@ -117,15 +117,15 @@ Last login: Tue Oct 13 09:51:02 2020
 postgresql.x86_64 0:9.2.24-4.el7_8                 postgresql-libs.x86_64 0:9.2.24-4.el7_8                 postgresql-server.x86_64 0:9.2.24-4.el7_8
 
 # 二.设置本地yum资源存储库
-##(一).互联网环境
-##(二).无网环境
+## (一).互联网环境
+## (二).无网环境
 
 # 三.安装ambari
-##(一).安装ambari
+## (一).安装ambari
 ````
 [datan@ntimes4th ~]$yum install ambari-server
 ````
-##(二).设置Ambari服务器
+## (二).设置Ambari服务器
 ### 1.创建ambari数据库
 创建数据库脚本在目录/var/lib/ambari-server/resources  
 下载脚本文件Ambari-DDL-MySQL-CREATE.sql在mysql中执行即可
@@ -204,7 +204,7 @@ Ambari Server 'setup' completed successfully.
 * 是否设置数据库，mysql选择3，选择对应mysql库，根据提示设置mysql参数
 
 
-##(三).启动/停止ambari-server服务
+## (三).启动/停止ambari-server服务
 若用非root用户注意文件权限，如log目录权限/var/log/ambari-server/
 启动
 ````
@@ -244,7 +244,7 @@ Found Ambari Server PID: 4463 at: /var/run/ambari-server/ambari-server.pid
 [datan@ntimes4th ~]$ 
 
 ````
-##(四).集群安装向导
+## (四).集群安装向导
 默认登录地址：http://机器ip:8080  
 默认登录用户密码admin/admin
 ### 1.为集群命名(不建议过长)
@@ -280,7 +280,7 @@ ntimes4th.work98.local
 ### 10.安装成功
 
 # 四.其他
-##(一).端口使用情况
+## (一).端口使用情况
 
 |服务名|服务|默认端口|协议|描述|
 |----|----|----|----|----|
@@ -288,7 +288,7 @@ ntimes4th.work98.local
 |Ambari Server|Ambari Server host	|8440  |	https|	Ambari代理到Ambari服务器的握手端口|
 |Ambari Server|Ambari Server host	|8441  |	https|	Ambari代理到Ambari服务器的注册和心跳端口 Server|
 |Ambari Agent |所有在运行的Ambari Agents	|8670  |	tcp|	用于警报以检查Ambari代理运行状况的ping端口|
-##(二).常见报错
+## (二).常见报错
 ###1.ssl报错
 报错信息类似于
 ````
